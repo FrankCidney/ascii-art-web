@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ASCII Art Web</title>
+</head>
+<body>
+
+<form action="/ascii-art" method="POST">
+    <textarea name="text" rows="4" cols="40">{{ .Text }}</textarea>
+
+    <select name="banner">
+        <option value="">-- select banner --</option>
+        <option value="standard">standard</option>
+        <option value="shadow">shadow</option>
+        <option value="thinkertoy">thinkertoy</option>
+    </select>
+
+    <button type="submit">Generate</button>
+</form>
+
+{{ if .Error }}
+<p style="color:red">{{ .Error }}</p>
+{{ end }}
+
+{{ if .Result }}
+<pre>{{ .Result }}</pre>
+{{ end }}
+
+</body>
+</html>
