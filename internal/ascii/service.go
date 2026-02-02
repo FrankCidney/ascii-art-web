@@ -9,14 +9,21 @@ import (
 )
 
 var ErrBannerNotFound = errors.New("banner not found")
+var ErrBannerUnreadable = errors.New("banner unreadable")
 var ErrInvalidInput = errors.New("invalid input")
 var ErrInvalidBannerFormat = errors.New("invalid banner format")
 
 func LoadBanner(path string) (map[rune][]string, error) {
 	content, err := os.ReadFile(path)
 	if err != nil {
-		// TODO: This probably won't always be not found. Handle the banner reading errors properly
-		return nil, fmt.Errorf("%w: %v", ErrBannerNotFound, err)
+		switch {
+		case os.IsNotExist(err):
+			return nil, ErrBannerNotFound
+		case os.IsPermission(err):
+			return nil, ErrBannerUnreadable
+			default:
+			return nil, ErrBannerUnreadable
+		}
 	}
 
 	lines := strings.Split(string(content), "\n")
@@ -71,7 +78,11 @@ func RenderLine(line string, banner map[rune][]string, w io.Writer) error {
 }
 
 func Generate(text, banner string) (string, error) {
-	path := "../../banners/" + banner + ".txt"
+	path := "banners/" + banner + ".txt"
+
+
+	text = strings.ReplaceAll(text, "\r\n", "\n")
+	text = strings.ReplaceAll(text, "\\n", "\n")
 
 	if text == "" || text == "\n" {
 		return text, nil

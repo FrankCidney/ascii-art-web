@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"errors"
 	"html/template"
 	"net/http"
 
@@ -52,13 +53,14 @@ func (h *Handler) Generate(w http.ResponseWriter, r *http.Request) {
 
 	result, err := ascii.Generate(text, banner)
 	if err != nil {
-		switch err {
-		case ascii.ErrInvalidInput:
+		switch {
+		case errors.Is(err, ascii.ErrInvalidInput):
 			w.WriteHeader(http.StatusBadRequest)
-		case ascii.ErrBannerNotFound:
-			// TODO: This should probably not return not found. Handle the banner reading errors properly
+		case errors.Is(err, ascii.ErrBannerNotFound):
 			w.WriteHeader(http.StatusNotFound)
-		case ascii.ErrInvalidBannerFormat:
+		case errors.Is(err, ascii.ErrBannerUnreadable):
+			w.WriteHeader(http.StatusInternalServerError)
+		case errors.Is(err, ascii.ErrInvalidBannerFormat):
 			w.WriteHeader(http.StatusInternalServerError)
 		default:
 			w.WriteHeader(http.StatusInternalServerError)

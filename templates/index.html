@@ -1,30 +1,133 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ASCII Art Web</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: monospace;
+            resize: vertical;
+        }
+        .banner-options {
+            display: flex;
+            gap: 20px;
+            margin: 10px 0;
+        }
+        .banner-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .error {
+            color: #dc3545;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 20px 0;
+        }
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+        }
+        pre {
+            white-space: pre;
+            font-family: monospace;
+            font-size: 12px;
+            line-height: 1;
+            margin: 0;
+            overflow-x: auto;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #dee2e6;
+            margin: 30px 0;
+        }
+    </style>
 </head>
 <body>
-
-<form action="/ascii-art" method="POST">
-    <textarea name="text" rows="4" cols="40">{{ .Text }}</textarea>
-
-    <select name="banner">
-        <option value="">-- select banner --</option>
-        <option value="standard">standard</option>
-        <option value="shadow">shadow</option>
-        <option value="thinkertoy">thinkertoy</option>
-    </select>
-
-    <button type="submit">Generate</button>
-</form>
-
-{{ if .Error }}
-<p style="color:red">{{ .Error }}</p>
-{{ end }}
-
-{{ if .Result }}
-<pre>{{ .Result }}</pre>
-{{ end }}
-
+    <h1>ASCII Art Generator</h1>
+    
+    <form method="POST" action="/ascii-art">
+        <div class="form-group">
+            <label for="text">Enter text:</label>
+            <textarea id="text" name="text" required>{{.Text}}</textarea>
+        </div>
+        
+        <div class="form-group">
+            <label>Select banner:</label>
+            <div class="banner-options">
+                <div class="banner-option">
+                    <input type="radio" id="standard" name="banner" value="standard" {{if eq .Banner "standard"}}checked{{end}}>
+                    <label for="standard">Standard</label>
+                </div>
+                <div class="banner-option">
+                    <input type="radio" id="shadow" name="banner" value="shadow" {{if eq .Banner "shadow"}}checked{{end}}>
+                    <label for="shadow">Shadow</label>
+                </div>
+                <div class="banner-option">
+                    <input type="radio" id="thinkertoy" name="banner" value="thinkertoy" {{if eq .Banner "thinkertoy"}}checked{{end}}>
+                    <label for="thinkertoy">Thinkertoy</label>
+                </div>
+            </div>
+        </div>
+        
+        <button type="submit">Generate ASCII Art</button>
+    </form>
+    
+    {{if .Error}}
+    <div class="error">
+        {{.Error}}
+    </div>
+    {{end}}
+    
+    {{if .Result}}
+    <hr>
+    <div class="result">
+        <h3>Generated ASCII Art:</h3>
+        <pre>{{.Result}}</pre>
+    </div>
+    {{end}}
 </body>
 </html>
