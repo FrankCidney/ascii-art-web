@@ -15,7 +15,7 @@ The project demonstrates building an HTTP server with Go, handling HTML forms, a
 ## Authors
 
 - Francis Awuor
-- Philip Aturo
+- Phil Aturo
 - Janet Odalo
 
 ## Usage
