@@ -7,8 +7,7 @@ import  (
 	"strings"
 	"testing"
 
-	//"ascii-art-web/internal/ascii"
-)
+	)
 
 // Mock template for testing
 func mockTemplate() *template.Template {
@@ -81,7 +80,7 @@ func TestGenerate_EmptyBanner(t *testing.T) {
 		t.Errorf("Expected status 400 for empty banner, got %d", w.Code)
 	}
 }
-// Test 6: Generate handler with valid form data (will use real ascii.Generate)
+// Generate handler with valid form data 
 func TestGenerate_ValidForm(t *testing.T) {
 	h := NewHandler(mockTemplate())
 	
