@@ -24,6 +24,12 @@ func NewHandler(t *template.Template) *Handler {
 }
 
 func (h *Handler) Home(w http.ResponseWriter, r *http.Request) {
+	// Handle non-existent paths
+	if r.URL.Path != "/" {
+		http.Error(w, "404 Page Not Found", http.StatusNotFound)
+		return
+	}
+	
 	// Accept only GET requests
 	if r.Method != http.MethodGet {
 		http.Error(w, "Method Not Allowed", http.StatusBadRequest)
